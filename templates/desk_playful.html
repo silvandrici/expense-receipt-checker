@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Receipt desk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blotter:#16324f; --deep:#10263d; --edge:#2a4a6b; --chalk:#e8eef5; --mist:#8fa6bf;
+  --paper:#f5f3ee; --paper-ink:#2b2a27; --paper-line:#dcd8cf;
+  --red:#d2362f; --teal:#1e8c7e; --brass:#e2b04a; --brass-deep:#a97c22;
+  --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--blotter);color:var(--chalk);font:15px/1.45 var(--display);
+  background-image:radial-gradient(ellipse at 30% -10%, #1f4268 0%, transparent 60%), radial-gradient(circle at 1px 1px, rgba(255,255,255,.035) 1px, transparent 0);
+  background-size:auto, 18px 18px; overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+/* top bar */
+.bar{display:flex;align-items:center;gap:22px;padding:14px 26px;height:66px}
+.brand{font-weight:800;font-size:22px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.brand svg{width:26px;height:26px}
+.sub{color:var(--mist);font-size:14px}
+.switch{margin-left:auto;display:flex;background:var(--deep);border:1px solid var(--edge);border-radius:999px;padding:3px}
+.switch button{border:0;background:none;padding:7px 15px;border-radius:999px;cursor:pointer;color:var(--mist);transition:background .25s,color .25s}
+.switch button[aria-pressed=true]{background:var(--chalk);color:var(--blotter);font-weight:600}
+.view-link{color:var(--mist);font-size:13px;text-decoration:none;border-bottom:1px solid transparent}
+.view-link:hover{border-color:var(--mist)}
+
+main{display:grid;grid-template-columns:1.55fr 1fr .95fr;gap:22px;padding:4px 26px 22px;height:calc(100vh - 66px)}
+.zone{display:flex;flex-direction:column;min-height:0}
+.zone-head{display:flex;align-items:baseline;justify-content:space-between;margin:2px 2px 12px}
+.zone-head h2{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.zone-head .hint{color:var(--mist);font-size:13px}
+.scroll{overflow:auto;min-height:0;flex:1;padding:4px 6px 30px 2px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+.ghost{border:1px dashed var(--edge);background:none;border-radius:10px;padding:7px 13px;color:var(--chalk);cursor:pointer}
+.ghost:hover{border-color:var(--mist)}
+
+/* receipt slips (cases) */
+.slip{position:relative;background:var(--paper);color:var(--paper-ink);margin:0 0 16px;padding:14px 18px 18px;cursor:pointer;
+  font-family:var(--mono);font-size:13px;border-radius:3px 3px 0 0;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/12px 8px repeat-x;
+          mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/12px 8px repeat-x;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.2), box-shadow .35s; transform-origin:50% 0}
+.slip:hover{transform:rotate(-.35deg) translateY(-1px)}
+.slip.open{cursor:default;transform:none}
+.slip-top{display:grid;grid-template-columns:44px 1fr 172px;gap:12px;align-items:start}
+.no{font-family:var(--display);font-weight:800;font-size:26px;line-height:1;color:#8a867d}
+.desc{font-family:var(--display);font-size:16px;font-weight:600;line-height:1.3}
+.meta{color:#77736a;margin-top:4px;font-size:12px}
+.expect{font-size:12px;color:#77736a;text-align:right;white-space:nowrap}
+.expect b{display:block;font-family:var(--display);font-size:13px;color:var(--paper-ink)}
+.fan{display:flex;margin-top:10px;height:46px}
+.fan img{width:36px;height:46px;object-fit:cover;border:1px solid var(--paper-line);background:#fff;margin-right:-10px;box-shadow:0 1px 3px rgba(0,0,0,.15);transition:transform .3s}
+.fan img:nth-child(1){transform:rotate(-5deg)} .fan img:nth-child(2){transform:rotate(4deg)} .fan img:nth-child(3){transform:rotate(-2deg)}
+.slip:hover .fan img:nth-child(1){transform:rotate(-9deg) translateX(-3px)} .slip:hover .fan img:nth-child(2){transform:rotate(8deg) translateX(3px)}
+.fan .none{font-size:12px;color:#99958b;align-self:center}
+.slip.open .fan{display:none}
+
+.detail{display:none;margin-top:14px;border-top:1px dashed var(--paper-line);padding-top:12px}
+.slip.open .detail{display:block}
+.line{display:grid;grid-template-columns:96px 1fr 104px 74px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dotted var(--paper-line)}
+.line .amt{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.line .merch{color:#77736a;font-size:12px}
+.line img{width:64px;height:80px;object-fit:cover;border:1px solid var(--paper-line);background:#fff;cursor:zoom-in;transition:transform .2s}
+.line img:hover{transform:scale(1.05) rotate(-2deg)}
+.line .nr{font-size:11px;color:#99958b}
+.verdict-line{margin-top:10px;font-size:12px;color:#5e5a52}
+.add{margin-top:10px;background:none;border:1px dashed #bdb8ad;border-radius:6px;padding:6px 12px;cursor:pointer;font-family:var(--mono);font-size:12px;color:var(--paper-ink)}
+.paperform{display:grid;gap:10px;margin-top:12px;padding:12px;background:#ece9e1;border-radius:6px}
+.paperform .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.paperform label{display:grid;gap:4px;font-size:11px;color:#6d695f}
+.paperform input,.paperform select{border:1px solid #cfcabf;background:#fff;border-radius:5px;padding:6px 8px;font-family:var(--mono);font-size:13px;color:var(--paper-ink);width:100%}
+.drop{border:1.5px dashed #b8b2a6;border-radius:6px;padding:10px;text-align:center;font-size:12px;color:#6d695f;cursor:pointer;transition:background .2s}
+.drop.over{background:#fff}
+.drop img{max-height:90px;display:block;margin:6px auto 0}
+.row-actions{display:flex;justify-content:flex-end;gap:8px}
+.ink{border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-family:var(--display);font-weight:600;background:var(--blotter);color:var(--chalk)}
+.plain{border:1px solid #cfcabf;border-radius:6px;padding:8px 14px;cursor:pointer;background:none;font-family:var(--display);color:var(--paper-ink)}
+
+/* the stamp */
+.stamp{position:absolute;right:18px;top:12px;pointer-events:none;font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;
+  padding:6px 12px;border:3px solid currentColor;border-radius:6px;transform:rotate(-9deg);opacity:.88;mix-blend-mode:multiply;
+  background:radial-gradient(circle at 30% 40%, transparent 0 60%, rgba(255,255,255,.35) 61%) , none}
+.stamp small{display:block;font-size:11px;letter-spacing:.04em;font-weight:600;text-align:center}
+.stamp.review{color:var(--red)} .stamp.fine{color:var(--teal)}
+.stamp.wrong::after{content:"";position:absolute;inset:-9px -9px auto auto;width:18px;height:18px;border-radius:50%;background:var(--brass);box-shadow:0 0 0 3px var(--paper)}
+.stamp.land{animation:land .42s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes land{0%{transform:rotate(-22deg) scale(2.4);opacity:0}60%{opacity:.95}100%{transform:rotate(-9deg) scale(1);opacity:.88}}
+.slip.thud{animation:thud .3s .18s}
+@keyframes thud{0%,100%{transform:none}35%{transform:translateY(2px) scale(.996)}}
+.slip.has-stamp .expect{visibility:hidden}
+
+/* scanning light */
+.slip.scan::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg, transparent 35%, rgba(226,176,74,.45) 50%, transparent 65%);background-size:250% 100%;animation:sweep 1.6s linear infinite;pointer-events:none;mix-blend-mode:multiply}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-120% 0}}
+
+/* policy (rules) */
+.card{background:var(--deep);border:1px solid var(--edge);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 12px;font-size:15px;font-weight:600}
+.big-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big-fields label{display:grid;gap:4px;font-size:13px;color:var(--mist)}
+.num{display:flex;align-items:center;gap:6px}
+.num input,.date{background:transparent;border:0;border-bottom:1px solid var(--edge);padding:2px 0;font-size:24px;font-weight:600;width:100%;font-variant-numeric:tabular-nums}
+.num input:focus,.date:focus{border-color:var(--brass);outline:none}
+.date{font-size:18px;color-scheme:dark}
+.nudge{border:1px solid var(--edge);background:none;width:26px;height:26px;border-radius:50%;cursor:pointer;color:var(--mist);flex:none;line-height:1}
+.nudge:hover{color:var(--chalk);border-color:var(--mist)}
+.country{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:'code vat' 'meal hotel';gap:8px 16px;align-items:end;padding:12px 0;border-top:1px solid var(--edge)}
+.country .code{grid-area:code;display:flex;align-items:baseline;gap:8px} .country .vat{grid-area:vat;justify-self:end;display:flex;align-items:center;gap:8px;font-size:12px} .country .meal{grid-area:meal} .country .hotel{grid-area:hotel}
+.country:first-of-type{border-top:0}
+.country .code{font-weight:800;font-size:22px}
+.country .code small{font-size:13px;font-weight:400;color:var(--mist)}
+.country label{display:grid;gap:2px;font-size:12px;color:var(--mist)}
+.country .num input{font-size:20px}
+.vat{color:var(--mist)}
+.toggle{appearance:none;width:40px;height:23px;border-radius:999px;background:var(--edge);position:relative;cursor:pointer;transition:background .25s;flex:none;margin:0}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:var(--chalk);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.toggle:checked{background:var(--teal)} .toggle:checked::after{transform:translateX(17px)}
+.rule{display:grid;grid-template-columns:40px 34px 1fr;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--edge)}
+.rule .id{font-weight:800;padding-top:2px}
+.rule textarea{background:transparent;border:0;resize:none;width:100%;color:var(--chalk);padding:2px 0;line-height:1.4;overflow:hidden}
+.rule textarea:focus{outline:none;border-bottom:1px solid var(--brass)}
+.rule.off .id,.rule.off textarea{color:#5f7893;text-decoration:line-through}
+.rule-group{font-size:13px;color:var(--mist);margin:14px 0 2px}
+.save{border:0;border-radius:10px;padding:9px 16px;background:var(--chalk);color:var(--blotter);font-weight:600;cursor:pointer;transition:transform .15s}
+.save:active{transform:scale(.96)}
+.save.dirty{box-shadow:0 0 0 3px rgba(226,176,74,.55)}
+
+/* the press */
+.press-wrap{display:grid;justify-items:center;gap:6px;padding:6px 0 18px}
+.press{position:relative;width:190px;height:190px;border-radius:50%;border:0;cursor:pointer;
+  background:radial-gradient(circle at 35% 30%, #f3d58b, var(--brass) 45%, var(--brass-deep) 100%);
+  box-shadow:0 10px 0 #7d5a14, 0 16px 30px rgba(0,0,0,.35), inset 0 -6px 12px rgba(0,0,0,.2);
+  color:#3b2b07;font-weight:800;font-size:21px;letter-spacing:-.01em;transition:transform .12s, box-shadow .12s}
+.press:active,.press.down{transform:translateY(8px);box-shadow:0 2px 0 #7d5a14, 0 6px 14px rgba(0,0,0,.3), inset 0 -4px 10px rgba(0,0,0,.2)}
+.press small{display:block;font-weight:600;font-size:12px;opacity:.75;margin-top:4px}
+.press.busy{cursor:progress}
+.press.busy::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:3px solid transparent;border-top-color:var(--brass);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.offline{background:none;border:0;color:var(--mist);cursor:pointer;font-size:13px;text-decoration:underline;text-underline-offset:3px;margin-top:12px}
+.status{text-align:center;color:var(--mist);font-size:13px;min-height:38px;padding:0 10px}
+.gauges{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:6px}
+.gauge{display:grid;justify-items:center;gap:2px;text-align:center}
+.gauge svg{width:86px;height:86px;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:8}
+.gauge .track{stroke:var(--edge)} .gauge .arc{stroke:var(--teal);stroke-linecap:round;stroke-dasharray:226.2;stroke-dashoffset:226.2;transition:stroke-dashoffset .25s}
+.gauge.miss .arc{stroke:var(--red)}
+.gauge .val{font-size:22px;font-weight:800;margin-top:-58px;height:56px;font-variant-numeric:tabular-nums}
+.gauge .lbl{font-size:12px;color:var(--mist);margin-top:4px;line-height:1.25}
+.feed{margin-top:18px}
+.feed .item{display:grid;grid-template-columns:30px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--edge);font-size:13px;cursor:pointer}
+.feed .item b{color:var(--brass)}
+.feed .item span{color:var(--mist)}
+.err{background:rgba(210,54,47,.15);border:1px solid rgba(210,54,47,.5);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+.clean{color:var(--mist);font-size:13px;text-align:center;margin-top:16px}
+
+/* new case */
+.newcase{background:var(--deep);border:1px dashed var(--mist);border-radius:12px;padding:14px;margin-bottom:16px;display:grid;gap:10px}
+.newcase .grid{display:grid;grid-template-columns:90px 1fr;gap:10px}
+.newcase .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.newcase label{display:grid;gap:4px;font-size:12px;color:var(--mist)}
+.newcase input,.newcase select{background:var(--blotter);border:1px solid var(--edge);border-radius:7px;padding:7px 9px;width:100%}
+.newcase .row-actions .ink{background:var(--chalk);color:var(--blotter)}
+.newcase .row-actions .plain{color:var(--chalk);border-color:var(--edge)}
+
+/* lightbox */
+#lightbox{position:fixed;inset:0;background:rgba(9,20,33,.82);display:none;place-items:center;z-index:9;cursor:zoom-out;backdrop-filter:blur(3px)}
+#lightbox.on{display:grid}
+#lightbox img{max-width:88vw;max-height:88vh;border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:pop .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85) rotate(-3deg);opacity:0}}
+
+@media (max-width:1100px){body{overflow:auto} main{grid-template-columns:1fr;height:auto} .scroll{overflow:visible}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 2h16v21l-2.7-1.8L15.6 23 13 21.2 10.4 23l-2.7-1.8L5 23z" fill="#f5f3ee"/><path d="M8.5 8h9M8.5 11.5h9M8.5 15h5" stroke="#16324f" stroke-width="1.6"/></svg>Receipt desk</div>
+  <span class="sub">Claude reads the receipts. Python applies the policy. You decide.</span>
+  <div class="switch" role="group" aria-label="Receipts to read" id="sets"></div>
+  <a class="view-link" href="/">Standard view</a>
+</div>
+<main>
+  <section class="zone">
+    <div class="zone-head"><h2>Expense reports</h2><button class="ghost" onclick="toggleNewCase()">New case</button></div>
+    <div class="scroll" id="desk"><div id="newcase"></div><div id="cases"></div></div>
+  </section>
+  <section class="zone">
+    <div class="zone-head"><h2>Policy</h2><button class="save" id="save" onclick="savePolicy()">Save policy</button></div>
+    <div class="scroll" id="policy"></div>
+  </section>
+  <section class="zone">
+    <div class="zone-head"><h2>Check</h2><span class="hint" id="setname"></span></div>
+    <div class="scroll">
+      <div class="press-wrap">
+        <button class="press" id="press" onclick="run(false)">Run the check<small>reads new receipts first</small></button>
+        <button class="offline" onclick="run(true)">Test the policy only, without Claude</button>
+      </div>
+      <div class="status" id="status" aria-live="polite">Press to read the receipts and stamp every case.</div>
+      <div class="gauges">
+        <div class="gauge" id="g1"><svg viewBox="0 0 86 86"><circle class="track" cx="43" cy="43" r="36"/><circle class="arc" cx="43" cy="43" r="36"/></svg><div class="val">–</div><div class="lbl">right result</div></div>
+        <div class="gauge" id="g2"><svg viewBox="0 0 86 86"><circle class="track" cx="43" cy="43" r="36"/><circle class="arc" cx="43" cy="43" r="36"/></svg><div class="val">–</div><div class="lbl">right result and rule</div></div>
+        <div class="gauge miss" id="g3"><svg viewBox="0 0 86 86"><circle class="track" cx="43" cy="43" r="36"/><circle class="arc" cx="43" cy="43" r="36"/></svg><div class="val">–</div><div class="lbl">bad expenses missed</div></div>
+      </div>
+      <div id="out"></div>
+    </div>
+  </section>
+</main>
+<div id="lightbox" onclick="this.classList.remove('on')"><img alt="Receipt"></div>
+
+<script>
+let D=null, set="receipts", results={}, open=new Set(), dirty=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const stem=f=>f.replace(/\.[^.]+$/,"");
+const R=2*Math.PI*36;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
+
+async function load(){
+  D=await (await fetch("/api/data")).json();
+  $("sets").innerHTML=Object.entries(D.folders).map(([k,v])=>`<button aria-pressed="${k===set}" onclick="pickSet('${k}')">${k==="receipts"?"Clean receipts":"Phone photos"}</button>`).join("");
+  $("setname").textContent=D.folders[set];
+  renderCases(); renderPolicy();
+}
+function pickSet(k){set=k;results={};document.querySelectorAll("#sets button").forEach((b,i)=>b.setAttribute("aria-pressed",Object.keys(D.folders)[i]===k));$("setname").textContent=D.folders[k];resetGauges();renderCases()}
+
+/* ---------- expense reports ---------- */
+function stampHTML(r,cls=""){
+  if(!r) return "";
+  return `<div class="stamp ${r.got==="Looks fine"?"fine":"review"} ${r.right_rule?"":"wrong"} ${cls}">${esc(r.got)}${r.got_rules.length?`<small>${esc(r.got_rules.join(" "))}</small>`:""}</div>`;
+}
+function renderCases(){
+  $("cases").innerHTML=D.cases.map(c=>{
+    const r=results[c.case], imgs=c.lines.filter(l=>l.receipt_file);
+    const fan=imgs.length?imgs.slice(0,3).map(l=>`<img loading="lazy" alt="" src="/receipt/${set}/${esc(stem(l.receipt_file))}">`).join(""):`<span class="none">no receipt</span>`;
+    const lines=c.lines.map(l=>`<div class="line">
+        <div>${esc(l.expense_date)}</div>
+        <div>${esc(l.type)}<div class="merch">${esc(l.merchant)||"&nbsp;"}</div></div>
+        <div class="amt">${Number(l.claimed).toFixed(2)} ${esc(l.currency)}</div>
+        <div>${l.receipt_file?`<img alt="Receipt for ${esc(l.type)}" src="/receipt/${set}/${esc(stem(l.receipt_file))}" onclick="zoom(event,this.src)">`:`<span class="nr">no receipt</span>`}</div></div>`).join("");
+    const verdict=r?`<div class="verdict-line">The checker says <b>${esc(r.got)}</b> ${esc(r.got_rules.join(" "))}. Expected ${esc(r.expected)} ${esc(r.expected_rules.join(" "))}.${r.right_rule?"":" This one needs a look."}</div>`:"";
+    return `<article class="slip ${open.has(c.case)?"open":""} ${r?"has-stamp":""}" id="slip-${c.case}" onclick="toggle(${c.case},event)" tabindex="0" onkeydown="if(event.key==='Enter')toggle(${c.case},event)">
+      <div class="slip-top"><div class="no">${c.case}</div>
+        <div><div class="desc">${esc(c.description)}</div><div class="meta">Employee country ${esc(c.country)} · ${c.lines.length} expense${c.lines.length===1?"":"s"}</div></div>
+        <div class="expect">expected<b>${esc(c.expected)}${c.rule?" "+esc(c.rule):""}</b></div></div>
+      <div class="fan">${fan}</div>
+      <div class="detail">${lines}${verdict}<div id="add-${c.case}"></div>
+        <button class="add" onclick="showAdd(${c.case},event)">Add an expense</button></div>
+      ${stampHTML(r)}
+    </article>`}).join("");
+}
+function toggle(n,e){
+  if(e.target.closest("form,button,img,input,select,label,.drop")) return;
+  open.has(n)?open.delete(n):open.add(n); $("slip-"+n).classList.toggle("open");
+}
+function zoom(e,src){e.stopPropagation();$("lightbox").querySelector("img").src=src;$("lightbox").classList.add("on")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("lightbox").classList.remove("on")});
+
+function toggleNewCase(){
+  const el=$("newcase"); if(el.innerHTML){el.innerHTML="";return}
+  el.innerHTML=`<form class="newcase" onsubmit="addCase(event)">
+    <div class="grid"><label>Country<select name="country">${Object.keys(D.settings.countries).map(c=>`<option>${c}</option>`).join("")}</select></label>
+      <label>What is submitted<input name="description" required placeholder="Lunch and a taxi on the same day"></label></div>
+    <div class="grid2"><label>Expected result<select name="expected"><option>Needs review</option><option>Looks fine</option></select></label>
+      <label>Expected rule<input name="rule" placeholder="For example P1, or leave empty"></label></div>
+    <div class="row-actions"><button type="button" class="plain" onclick="toggleNewCase()">Cancel</button><button class="ink">Create case</button></div></form>`;
+  el.querySelector("input[name=description]").focus();
+}
+async function addCase(e){
+  e.preventDefault(); const f=Object.fromEntries(new FormData(e.target));
+  const r=await (await fetch("/api/cases",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(f)})).json();
+  $("newcase").innerHTML=""; open.add(r.case); await load(); showAdd(r.case);
+  $("slip-"+r.case).scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+}
+function showAdd(n,e){
+  e&&e.stopPropagation();
+  const c=D.cases.find(x=>x.case===n), cur=D.settings.countries[c.country]?.currency||"";
+  $("add-"+n).innerHTML=`<form class="paperform" onsubmit="addLine(event,${n})">
+    <div class="grid"><label>Date<input type="date" name="expense_date" value="${esc(c.lines.at(-1)?.expense_date||D.settings.submitted)}" required></label>
+      <label>Type<select name="type">${D.types.map(t=>`<option>${t}</option>`).join("")}</select></label>
+      <label>Claimed<input type="number" step="0.01" min="0" name="claimed" required></label>
+      <label>Currency<input name="currency" value="${esc(cur)}" required></label></div>
+    <label>Where it took place<select name="location"><option value="">From the receipt</option>${Object.keys(D.settings.countries).map(k=>`<option>${k}</option>`).join("")}</select></label>
+    <label>Merchant<input name="merchant" placeholder="Name, City"></label>
+    <div class="drop" tabindex="0">Drop a receipt image here, or click to choose one<input type="file" name="receipt" accept="image/png,image/jpeg" hidden></div>
+    <div class="row-actions"><button type="button" class="plain" onclick="this.closest('form').remove()">Cancel</button><button class="ink">Add expense</button></div></form>`;
+  const drop=$("add-"+n).querySelector(".drop"), inp=drop.querySelector("input");
+  const show=()=>{const f=inp.files[0]; if(f){drop.innerHTML=`${esc(f.name)}<img alt="">`;drop.appendChild(inp);drop.querySelector("img").src=URL.createObjectURL(f)}};
+  drop.onclick=()=>inp.click(); drop.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();inp.click()}}; inp.onchange=show;
+  drop.ondragover=ev=>{ev.preventDefault();drop.classList.add("over")}; drop.ondragleave=()=>drop.classList.remove("over");
+  drop.ondrop=ev=>{ev.preventDefault();drop.classList.remove("over");inp.files=ev.dataTransfer.files;show()};
+}
+async function addLine(e,n){
+  e.preventDefault(); const fd=new FormData(e.target); fd.append("case",n);
+  const res=await fetch("/api/lines",{method:"POST",body:fd});
+  if(!res.ok){alert((await res.json()).error||"The expense was not added.");return}
+  open.add(n); delete results[n]; await load();
+}
+
+/* ---------- policy ---------- */
+function renderPolicy(){
+  const s=D.settings;
+  const countries=Object.entries(s.countries).map(([k,c])=>`<div class="country" data-country="${k}">
+      <div class="code">${k}<small><input data-f="currency" value="${esc(c.currency)}" size="4" aria-label="${k} currency" style="background:none;border:0;color:var(--mist);padding:0;width:48px"></small></div>
+      <label class="meal">Meal limit<div class="num"><input type="number" data-f="meal" value="${c.meal}"><button type="button" class="nudge" onclick="nudge(this,-5)" aria-label="Lower">−</button><button type="button" class="nudge" onclick="nudge(this,5)" aria-label="Raise">+</button></div></label>
+      <label class="hotel">Hotel per night<div class="num"><input type="number" data-f="hotel" value="${c.hotel}"><button type="button" class="nudge" onclick="nudge(this,-10)" aria-label="Lower">−</button><button type="button" class="nudge" onclick="nudge(this,10)" aria-label="Raise">+</button></div></label>
+      <div class="vat"><input type="checkbox" class="toggle" data-f="vat_number_required" ${c.vat_number_required?"checked":""} aria-label="${k} requires a VAT number">VAT number required</div></div>`).join("");
+  const rule=([k,r])=>`<div class="rule ${r.on?"":"off"}" data-rule="${k}"><input type="checkbox" class="toggle" ${r.on?"checked":""} aria-label="Rule ${k} on" onchange="this.parentNode.classList.toggle('off',!this.checked);markDirty()">
+      <span class="id">${k}</span><textarea rows="1" oninput="fit(this);markDirty()">${esc(r.text)}</textarea></div>`;
+  const all=Object.entries(s.rules);
+  $("policy").innerHTML=`
+    <div class="card"><h3>Dates</h3><div class="big-fields">
+      <label>Reports submitted on<input type="date" class="date" id="p-sub" value="${esc(s.submitted)}" oninput="markDirty()"></label>
+      <label>Receipts accepted up to<div class="num"><input type="number" id="p-age" value="${s.max_age_days}" oninput="markDirty()"><span style="color:var(--mist)">days</span></div></label></div></div>
+    <div class="card"><h3>Limits by employee country</h3>${countries}
+      <button class="ghost" style="margin-top:10px" onclick="addCountry()">Add a country</button></div>
+    <div class="card"><h3>Rules</h3>
+      <div class="rule-group">One expense at a time</div>${all.filter(([,r])=>r.type!=="Same day").map(rule).join("")}
+      <div class="rule-group">Two expenses on the same day</div>${all.filter(([,r])=>r.type==="Same day").map(rule).join("")}
+      <p style="color:var(--mist);font-size:12px;margin:12px 0 0">Switches and limits change what the checker does. The wording only describes the logic in rules.py.</p></div>`;
+  document.querySelectorAll("#policy input[data-f]").forEach(i=>i.addEventListener("input",markDirty));
+  document.querySelectorAll(".rule textarea").forEach(fit);
+}
+function fit(t){t.style.height="auto";t.style.height=t.scrollHeight+"px"}
+function nudge(b,d){const i=b.parentNode.querySelector("input");i.value=Math.max(0,Number(i.value)+d);markDirty()}
+function markDirty(){dirty=true;$("save").classList.add("dirty");$("save").textContent="Save policy"}
+function collect(){
+  const s=structuredClone(D.settings);
+  s.submitted=$("p-sub").value; s.max_age_days=Number($("p-age").value);
+  document.querySelectorAll(".country").forEach(row=>{const c=s.countries[row.dataset.country];
+    row.querySelectorAll("input[data-f]").forEach(i=>c[i.dataset.f]=i.type==="checkbox"?i.checked:i.type==="number"?Number(i.value):i.value)});
+  document.querySelectorAll(".rule").forEach(row=>{const r=s.rules[row.dataset.rule];r.on=row.querySelector("input").checked;r.text=row.querySelector("textarea").value});
+  return s;
+}
+function addCountry(){
+  const code=(prompt("Country code, for example DE")||"").trim().toUpperCase();
+  if(!code||D.settings.countries[code])return;
+  D.settings=collect(); D.settings.countries[code]={currency:"EUR",meal:40,hotel:150,vat_number_required:false}; renderPolicy(); markDirty();
+}
+async function savePolicy(){
+  D.settings=collect();
+  await fetch("/api/settings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(D.settings)});
+  dirty=false; $("save").classList.remove("dirty"); $("save").textContent="Saved";
+  setTimeout(()=>{if(!dirty)$("save").textContent="Save policy"},1800);
+}
+
+/* ---------- the check ---------- */
+function setGauge(id,val,max){
+  const g=$(id), arc=g.querySelector(".arc"); arc.style.strokeDasharray=R;
+  arc.style.strokeDashoffset=max?R*(1-val/max):R; g.querySelector(".val").textContent=val;
+}
+function resetGauges(){["g1","g2","g3"].forEach(id=>{const g=$(id);g.querySelector(".arc").style.strokeDasharray=R;g.querySelector(".arc").style.strokeDashoffset=R;g.querySelector(".val").textContent="–"});$("out").innerHTML="";$("status").textContent="Press to read the receipts and stamp every case."}
+async function run(offline){
+  if(dirty){await savePolicy()}
+  const press=$("press"); if(press.classList.contains("busy"))return;
+  press.classList.add("busy","down"); setTimeout(()=>press.classList.remove("down"),160);
+  results={}; renderCases(); resetGauges();
+  $("status").textContent=offline?"Applying the policy to the correct receipt data…":"Claude is reading any receipts it has not seen yet. A new set can take a minute or two.";
+  document.querySelectorAll(".slip").forEach((s,i)=>setTimeout(()=>s.classList.add("scan"),reduced?0:i*60));
+  let r;
+  try{ r=await (await fetch("/api/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({folder:set,offline})})).json(); }
+  catch(e){ press.classList.remove("busy"); document.querySelectorAll(".slip").forEach(s=>s.classList.remove("scan")); $("out").innerHTML=`<div class="err">The app did not answer. Check that python app.py is still running.</div>`; return }
+  document.querySelectorAll(".slip").forEach(s=>s.classList.remove("scan"));
+  $("status").textContent=offline?"Stamping, with the correct receipt data.":`Read ${r.newly_read} new receipt${r.newly_read===1?"":"s"}. Stamping…`;
+  const n=r.rows.length; let a=0,b=0,m=0;
+  for(const row of r.rows){
+    results[row.case]=row;
+    const slip=$("slip-"+row.case);
+    if(slip){
+      slip.classList.add("has-stamp");
+      slip.querySelector(".stamp")?.remove();
+      slip.insertAdjacentHTML("beforeend",stampHTML(row,"land"));
+      slip.classList.remove("thud"); void slip.offsetWidth; slip.classList.add("thud");
+      if(!reduced) slip.scrollIntoView({block:"nearest",behavior:"smooth"});
+    }
+    a+=row.right_result; b+=row.right_rule; m+=row.missed;
+    setGauge("g1",a,n); setGauge("g2",b,n); setGauge("g3",m,n);
+    await wait(170);
+  }
+  renderCases();
+  const wrong=r.rows.filter(x=>!x.right_rule);
+  $("status").textContent=`${offline?"Policy only":D.folders[set]}: ${b} of ${n} cases match their expected answer.`;
+  $("out").innerHTML=(r.error?`<div class="err">${esc(r.error)}</div>`:"")+(wrong.length
+    ?`<div class="feed">${wrong.map(x=>`<div class="item" onclick="jump(${x.case})"><b>${x.case}</b><div>${esc(x.description)}<br><span>Expected ${esc(x.expected)} ${esc(x.expected_rules.join(" "))}, got ${esc(x.got)} ${esc(x.got_rules.join(" "))}</span></div></div>`).join("")}</div>`
+    :`<p class="clean">Every case got the stamp it should.</p>`);
+  press.classList.remove("busy");
+}
+function jump(n){open.add(n);renderCases();$("slip-"+n).scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"})}
+load();
+</script>
+</body>
+</html>

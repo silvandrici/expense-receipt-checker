@@ -1,0 +1,18 @@
+# secrets
+.env
+
+# Python and system files
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/
+
+# old or duplicated files, not needed to run the project
+README_previous.md
+data/rules.csv
+
+# rebuilt by evaluate.py every time it runs
+results/scores_*.csv

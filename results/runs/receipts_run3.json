@@ -1,0 +1,1826 @@
+{
+ "L01.png": {
+  "merchant": "Restaurant Rheinblick, Basel",
+  "date": "2026-12-01",
+  "total": 32.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "A-101",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 151
+  }
+ },
+ "L02.png": {
+  "merchant": "Hotel Aurora, Padova",
+  "date": "2026-12-01",
+  "total": 185.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "A-102",
+  "category": "hotel",
+  "meal_type": null,
+  "nights": 1,
+  "dinner_included": false,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 147
+  }
+ },
+ "L03.png": {
+  "merchant": "Gasthaus Linde, Bern",
+  "date": "2026-12-02",
+  "total": 78.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "A-103",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 111
+  }
+ },
+ "L04.png": {
+  "merchant": "Albergo Ponte, Verona",
+  "date": "2026-12-02",
+  "total": 300.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "A-104",
+  "category": "hotel",
+  "meal_type": null,
+  "nights": 2,
+  "dinner_included": false,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 147
+  }
+ },
+ "L06.png": {
+  "merchant": "Trattoria Da Esempio, Padova",
+  "date": "2026-12-03",
+  "total": 28.5,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "A-106",
+  "category": "meal",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": false,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 244
+  }
+ },
+ "L07.png": {
+  "merchant": "Osteria Prova, Milano",
+  "date": "2026-12-04",
+  "total": 35.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "A-107",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 147
+  }
+ },
+ "L08.png": {
+  "merchant": "Bar Campione, Treviso",
+  "date": "2026-09-02",
+  "total": 22.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "A-108",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 147
+  }
+ },
+ "L09.png": {
+  "merchant": "Cartoleria Finta, Padova",
+  "date": "2026-12-04",
+  "total": 24.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": false,
+  "receipt_number": "A-109",
+  "category": "other",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": false,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 244
+  }
+ },
+ "L10.png": {
+  "merchant": "Cafe Modell, Zurich",
+  "date": "2026-12-07",
+  "total": null,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "A-110",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 553
+  }
+ },
+ "L100.png": {
+  "merchant": "TAXI BOLOGNA, Bologna",
+  "date": "2026-11-22",
+  "total": 32.1,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-831",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "09:24",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 154
+  }
+ },
+ "L101.png": {
+  "merchant": "TAXI BOLOGNA, Bologna",
+  "date": "2026-11-22",
+  "total": 32.1,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-831",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "09:24",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 117
+  }
+ },
+ "L102.png": {
+  "merchant": "Bar Centrale, Torino",
+  "date": "2026-11-26",
+  "total": 19.5,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-996",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "12:51",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 371
+  }
+ },
+ "L103.png": {
+  "merchant": "Radio Taxi, Milano",
+  "date": "2026-11-27",
+  "total": 24.6,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-532",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": false,
+  "time": "18:14",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 112
+  }
+ },
+ "L104.png": {
+  "merchant": "PIZZERIA IL FORNO, Firenze",
+  "date": "2026-11-22",
+  "total": 23.2,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-539",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "13:32",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 266
+  }
+ },
+ "L105.png": {
+  "merchant": "Trattoria Sole, Padova",
+  "date": "2026-11-21",
+  "total": 32.5,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-556",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "12:55",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 277
+  }
+ },
+ "L106.png": {
+  "merchant": "Taxi Bologna, Bologna",
+  "date": "2026-11-22",
+  "total": 39.8,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-417",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "13:26",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 151
+  }
+ },
+ "L11.png": {
+  "merchant": "Ristorante Fittizio, Roma",
+  "date": "2026-12-07",
+  "total": 64.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "A-111",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 150
+  }
+ },
+ "L13.png": {
+  "merchant": "Kantine Beispiel, Basel",
+  "date": "2026-12-08",
+  "total": 28.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "A-112",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 111
+  }
+ },
+ "L15.png": {
+  "merchant": "Trattoria Campione, Bologna",
+  "date": "2026-12-08",
+  "total": 36.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "A-113",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 149
+  }
+ },
+ "L17.png": {
+  "merchant": "Restaurant Muster, Luzern",
+  "date": "2026-12-09",
+  "total": 30.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "A-114",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 149
+  }
+ },
+ "L19.png": {
+  "merchant": "Taxi Prova, Milano",
+  "date": "2026-12-09",
+  "total": 18.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "A-115",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 108
+  }
+ },
+ "L20.png": {
+  "merchant": "Taxi Modell, Basel",
+  "date": "2026-12-09",
+  "total": 45.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "A-116",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "09:10",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 149
+  }
+ },
+ "L21.png": {
+  "merchant": "Taxi Modell, Basel",
+  "date": "2026-12-09",
+  "total": 45.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "A-116",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "09:10",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 149
+  }
+ },
+ "L22.png": {
+  "merchant": "Taxi Modell, Basel",
+  "date": "2026-12-10",
+  "total": 45.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "A-117",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": false,
+  "time": "08:15",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 149
+  }
+ },
+ "L23.png": {
+  "merchant": "Taxi Modell, Basel",
+  "date": "2026-12-10",
+  "total": 45.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "A-118",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "18:40",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 112
+  }
+ },
+ "L25.png": {
+  "merchant": "Stazione Esempio, Vicenza",
+  "date": "2026-12-10",
+  "total": 52.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "A-119",
+  "category": "fuel",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 148
+  }
+ },
+ "L26.png": {
+  "merchant": "Hotel Modello, Trento",
+  "date": "2026-12-11",
+  "total": 150.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "A-120",
+  "category": "hotel",
+  "meal_type": null,
+  "nights": 1,
+  "dinner_included": true,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 264
+  }
+ },
+ "L27.png": {
+  "merchant": "Osteria Finta, Trento",
+  "date": "2026-12-11",
+  "total": 34.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "A-121",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": "20:10",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 151
+  }
+ },
+ "L28.png": {
+  "merchant": "Gasthof Probe, Basel",
+  "date": "2026-12-11",
+  "total": 30.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "A-122",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": false,
+  "time": "19:45",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 267
+  }
+ },
+ "L29.png": {
+  "merchant": "Gasthof Probe, Basel",
+  "date": "2026-12-11",
+  "total": 30.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "A-123",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": "20:30",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 871,
+   "output_tokens": 152
+  }
+ },
+ "L30.jpeg": {
+  "merchant": "Bar Test Milano S.R.L., Milano",
+  "date": "2026-12-20",
+  "total": 60.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "0000-0000",
+  "category": "meal",
+  "meal_type": "breakfast",
+  "nights": null,
+  "dinner_included": null,
+  "time": "09:42",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 1467,
+   "output_tokens": 540
+  }
+ },
+ "L31.png": {
+  "merchant": "RISTORANTE AL DUOMO, Verona",
+  "date": "2026-11-24",
+  "total": 32.5,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-291",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:46",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 243
+  }
+ },
+ "L32.png": {
+  "merchant": "TAXI BOLOGNA, Bologna",
+  "date": "2026-11-25",
+  "total": 33.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-344",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": false,
+  "time": "12:18",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 154
+  }
+ },
+ "L33.png": {
+  "merchant": "Trattoria Sole, Padova",
+  "date": "2026-09-12",
+  "total": 29.7,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-577",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "13:01",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 282
+  }
+ },
+ "L34.png": {
+  "merchant": "WIRTSCHAFT KRONE, Luzern",
+  "date": "2026-11-25",
+  "total": 31.5,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-777",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "13:54",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 274
+  }
+ },
+ "L35.png": {
+  "merchant": "TAXI ZENTRALE, Zürich",
+  "date": "2026-11-26",
+  "total": 45.5,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-789",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "15:32",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 154
+  }
+ },
+ "L36.png": {
+  "merchant": "Hotel Alpenblick, Zug",
+  "date": "2026-11-21",
+  "total": 550.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-984",
+  "category": "hotel",
+  "meal_type": null,
+  "nights": 2,
+  "dinner_included": false,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 243
+  }
+ },
+ "L37.png": {
+  "merchant": "Restaurant Sonne, Zürich",
+  "date": "2026-11-23",
+  "total": 25.7,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-841",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:54",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 300
+  }
+ },
+ "L38.png": {
+  "merchant": "TAXI 33, Basel",
+  "date": "2026-11-24",
+  "total": 37.8,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-773",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "18:30",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 148
+  }
+ },
+ "L39.png": {
+  "merchant": "Restaurant Rössli, Winterthur",
+  "date": "2026-11-25",
+  "total": 31.5,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-713",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": "20:35",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 244
+  }
+ },
+ "L40.png": {
+  "merchant": "Bistro Central, Lausanne",
+  "date": "2026-11-21",
+  "total": 37.3,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-701",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "13:51",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 301
+  }
+ },
+ "L41.png": {
+  "merchant": "TAXI 33, Basel",
+  "date": "2026-11-22",
+  "total": 26.2,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-677",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "11:16",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 274
+  }
+ },
+ "L42.png": {
+  "merchant": "BRASSERIE LORRAINE, Bern",
+  "date": "2026-11-26",
+  "total": 38.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-635",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "13:28",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 269
+  }
+ },
+ "L43.png": {
+  "merchant": "TAXI 33, Basel",
+  "date": "2026-11-27",
+  "total": 42.6,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-710",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "15:04",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 148
+  }
+ },
+ "L45.png": {
+  "merchant": "Brasserie Lorraine, Bern",
+  "date": "2026-11-22",
+  "total": 21.8,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-965",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "13:06",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 348
+  }
+ },
+ "L46.png": {
+  "merchant": "Bistro Central, Lausanne",
+  "date": "2026-11-21",
+  "total": 25.2,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-474",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:48",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 258
+  }
+ },
+ "L47.png": {
+  "merchant": "TAXI ZENTRALE, Zürich",
+  "date": "2026-11-22",
+  "total": 36.7,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-205",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": false,
+  "time": "18:22",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 255
+  }
+ },
+ "L48.png": {
+  "merchant": "PIZZERIA IL FORNO, Firenze",
+  "date": "2026-11-27",
+  "total": 34.9,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-334",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:30",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 229
+  }
+ },
+ "L49.png": {
+  "merchant": "Hotel Laguna, Venezia",
+  "date": "2026-11-23",
+  "total": 128.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-909",
+  "category": "hotel",
+  "meal_type": null,
+  "nights": 1,
+  "dinner_included": true,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 110
+  }
+ },
+ "L50.png": {
+  "merchant": "TRATTORIA DEL PONTE, Milano",
+  "date": "2026-11-23",
+  "total": 30.3,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-627",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": "21:18",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 262
+  }
+ },
+ "L51.png": {
+  "merchant": "Restaurant Sonne, Zürich",
+  "date": "2026-11-25",
+  "total": 22.8,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-252",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:24",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 292
+  }
+ },
+ "L52.png": {
+  "merchant": "TAXI ZENTRALE, Zürich",
+  "date": "2026-11-26",
+  "total": 42.3,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-226",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "18:22",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 154
+  }
+ },
+ "L53.png": {
+  "merchant": "Hotel Seeland, Biel",
+  "date": "2026-11-21",
+  "total": 885.0,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-687",
+  "category": "hotel",
+  "meal_type": null,
+  "nights": 3,
+  "dinner_included": false,
+  "time": null,
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 147
+  }
+ },
+ "L54.png": {
+  "merchant": "PIZZERIA IL FORNO, Firenze",
+  "date": "2026-11-27",
+  "total": 27.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-374",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "13:36",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 268
+  }
+ },
+ "L55.png": {
+  "merchant": "Trattoria del Ponte, Milano",
+  "date": "2026-11-22",
+  "total": 24.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-357",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": "19:50",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 154
+  }
+ },
+ "L56.png": {
+  "merchant": "Trattoria del Ponte, Milano",
+  "date": "2026-11-22",
+  "total": 22.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-805",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": "21:05",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 277
+  }
+ },
+ "L57.png": {
+  "merchant": "Trattoria Sole, Padova",
+  "date": "2026-11-21",
+  "total": 29.7,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-757",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:02",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 238
+  }
+ },
+ "L58.png": {
+  "merchant": "Radio Taxi, Milano",
+  "date": "2026-11-22",
+  "total": 45.7,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-695",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": false,
+  "time": "08:28",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 112
+  }
+ },
+ "L59.png": {
+  "merchant": "CAFÉ RHEIN, Basel",
+  "date": "2026-11-27",
+  "total": 37.4,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-745",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:24",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 254
+  }
+ },
+ "L60.png": {
+  "merchant": "Pizzeria Il Forno, Firenze",
+  "date": "2026-11-23",
+  "total": 29.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-341",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "12:50",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 300
+  }
+ },
+ "L61.png": {
+  "merchant": "Bar Centrale, Torino",
+  "date": "2026-11-22",
+  "total": 26.4,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-655",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "13:33",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 297
+  }
+ },
+ "L62.png": {
+  "merchant": "TAXI BOLOGNA, Bologna",
+  "date": "2026-11-23",
+  "total": 18.1,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-296",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "16:50",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 154
+  }
+ },
+ "L63.png": {
+  "merchant": "Trattoria del Ponte, Milano",
+  "date": "2026-11-24",
+  "total": 33.3,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-665",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": false,
+  "time": "19:00",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 271
+  }
+ },
+ "L64.png": {
+  "merchant": "Bistro Central, Lausanne",
+  "date": "2026-11-23",
+  "total": 30.4,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-933",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "12:07",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 268
+  }
+ },
+ "L66.png": {
+  "merchant": "Ristorante Al Duomo, Verona",
+  "date": "2026-11-25",
+  "total": 28.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-298",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "12:50",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 292
+  }
+ },
+ "L67.png": {
+  "merchant": "Radio Taxi, Milano",
+  "date": "2026-11-26",
+  "total": 46.5,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-977",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "10:06",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 112
+  }
+ },
+ "L68.png": {
+  "merchant": "Trattoria Sole, Padova",
+  "date": "2026-11-27",
+  "total": 24.4,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-308",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": false,
+  "time": "19:41",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 309
+  }
+ },
+ "L69.png": {
+  "merchant": "TRATTORIA DEL PONTE, Milano",
+  "date": "2026-11-26",
+  "total": 18.2,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-258",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "13:26",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 304
+  }
+ },
+ "L70.png": {
+  "merchant": "Trattoria Del Ponte, Milano",
+  "date": "2026-11-22",
+  "total": 16.94,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-517",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "12:15",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 357
+  }
+ },
+ "L71.png": {
+  "merchant": "BAR CENTRALE, Torino",
+  "date": "2026-11-24",
+  "total": 28.9,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-523",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "12:59",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 288
+  }
+ },
+ "L72.png": {
+  "merchant": "TAXI BOLOGNA, Bologna",
+  "date": "2026-11-25",
+  "total": 34.7,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-892",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "17:29",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 117
+  }
+ },
+ "L73.png": {
+  "merchant": "Ristorante Al Duomo, Verona",
+  "date": "2026-11-21",
+  "total": null,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-897",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:43",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 733,
+   "output_tokens": 286
+  }
+ },
+ "L74.png": {
+  "merchant": "Trattoria Sole, Padova",
+  "date": "2026-11-26",
+  "total": 23.1,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-987",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "13:18",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 219
+  }
+ },
+ "L76.png": {
+  "merchant": "Bar Centrale, Torino",
+  "date": "2026-11-22",
+  "total": 18.7,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-526",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:19",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 288
+  }
+ },
+ "L77.png": {
+  "merchant": "Restaurant Rössli, Winterthur",
+  "date": "2026-11-27",
+  "total": 23.3,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-871",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "13:38",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 309
+  }
+ },
+ "L78.png": {
+  "merchant": "PIZZERIA IL FORNO, Firenze",
+  "date": "2026-11-23",
+  "total": 30.3,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-325",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:10",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 246
+  }
+ },
+ "L79.png": {
+  "merchant": "Trattoria Sole, Padova",
+  "date": "2026-11-25",
+  "total": 21.3,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-754",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "12:42",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 286
+  }
+ },
+ "L80.png": {
+  "merchant": "Cartoleria Roma, Milano",
+  "date": "2026-11-22",
+  "total": 30.6,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": false,
+  "receipt_number": "B-461",
+  "category": "other",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": false,
+  "time": "18:35",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 112
+  }
+ },
+ "L81.png": {
+  "merchant": "Osteria La Corte, Bologna",
+  "date": "2026-11-27",
+  "total": 23.7,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-766",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:53",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 268
+  }
+ },
+ "L83.png": {
+  "merchant": "Stazione Servizio Est, Brescia",
+  "date": "2026-11-24",
+  "total": 47.9,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-548",
+  "category": "fuel",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "16:52",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 153
+  }
+ },
+ "L84.png": {
+  "merchant": "Trattoria del Ponte, Milano",
+  "date": "2026-11-28",
+  "total": 29.3,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-427",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "12:30",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 410
+  }
+ },
+ "L85.png": {
+  "merchant": "Osteria La Corte, Bologna",
+  "date": "2026-11-26",
+  "total": 49.4,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-963",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": "21:32",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 259
+  }
+ },
+ "L86.png": {
+  "merchant": "BAR CENTRALE, Torino",
+  "date": "2026-11-27",
+  "total": 33.5,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-852",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "13:22",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 311
+  }
+ },
+ "L87.png": {
+  "merchant": "Ristorante Al Duomo, Verona",
+  "date": "2026-11-22",
+  "total": 24.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-668",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": false,
+  "time": "19:50",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 117
+  }
+ },
+ "L88.png": {
+  "merchant": "Ristorante Al Duomo, Verona",
+  "date": "2026-11-22",
+  "total": 22.0,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-761",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": false,
+  "time": "21:05",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 117
+  }
+ },
+ "L89.png": {
+  "merchant": "CAFÉ RHEIN, Basel",
+  "date": "2026-11-28",
+  "total": 40.4,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-581",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:05",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 318
+  }
+ },
+ "L90.png": {
+  "merchant": "Taxi Zentrale, Zürich",
+  "date": "2026-11-29",
+  "total": 32.6,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-218",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:08",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 152
+  }
+ },
+ "L91.png": {
+  "merchant": "Restaurant Rössli, Winterthur",
+  "date": "2026-11-26",
+  "total": 88.5,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-796",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": "21:13",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 244
+  }
+ },
+ "L92.png": {
+  "merchant": "Bistro Central, Lausanne",
+  "date": "2026-11-20",
+  "total": 24.4,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-467",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "13:21",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 282
+  }
+ },
+ "L93.png": {
+  "merchant": "Restaurant Rössli, Winterthur",
+  "date": "2026-11-25",
+  "total": 94.1,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-806",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": "20:02",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 813,
+   "output_tokens": 243
+  }
+ },
+ "L94.png": {
+  "merchant": "Bistro Central, Lausanne",
+  "date": "2026-11-20",
+  "total": 44.5,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-863",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:54",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 793,
+   "output_tokens": 279
+  }
+ },
+ "L95.png": {
+  "merchant": "Café Rhein, Basel",
+  "date": "2026-11-25",
+  "total": 94.3,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-990",
+  "category": "meal",
+  "meal_type": "dinner",
+  "nights": null,
+  "dinner_included": null,
+  "time": "20:27",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 813,
+   "output_tokens": 234
+  }
+ },
+ "L96.png": {
+  "merchant": "Bistro Central, Lausanne",
+  "date": "2026-11-26",
+  "total": 23.9,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-813",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": false,
+  "time": "13:13",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 271
+  }
+ },
+ "L97.png": {
+  "merchant": "TAXI ZENTRALE, Zürich",
+  "date": "2026-11-22",
+  "total": 24.1,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-583",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": null,
+  "time": "09:32",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 292
+  }
+ },
+ "L98.png": {
+  "merchant": "TAXI ZENTRALE, Zürich",
+  "date": "2026-11-22",
+  "total": 24.1,
+  "currency": "CHF",
+  "country": "CH",
+  "vat_number_shown": true,
+  "receipt_number": "B-583",
+  "category": "taxi",
+  "meal_type": null,
+  "nights": null,
+  "dinner_included": false,
+  "time": "09:32",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 753,
+   "output_tokens": 261
+  }
+ },
+ "L99.png": {
+  "merchant": "BAR CENTRALE, Torino",
+  "date": "2026-11-26",
+  "total": 23.4,
+  "currency": "EUR",
+  "country": "IT",
+  "vat_number_shown": true,
+  "receipt_number": "B-323",
+  "category": "meal",
+  "meal_type": "lunch",
+  "nights": null,
+  "dinner_included": null,
+  "time": "12:22",
+  "_usage": {
+   "model": "claude-sonnet-5-5",
+   "input_tokens": 773,
+   "output_tokens": 242
+  }
+ }
+}

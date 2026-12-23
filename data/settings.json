@@ -1,0 +1,94 @@
+{
+ "submitted": "2026-12-15",
+ "max_age_days": 60,
+ "no_receipt_needed": [
+  "Daily allowance",
+  "Mileage"
+ ],
+ "countries": {
+  "CH": {
+   "currency": "CHF",
+   "meal": 50,
+   "hotel": 220,
+   "vat_number_required": false
+  },
+  "IT": {
+   "currency": "EUR",
+   "meal": 40,
+   "hotel": 160,
+   "vat_number_required": true
+  }
+ },
+ "rules": {
+  "R1": {
+   "type": "Single",
+   "text": "A meal must not cost more than the country limit.",
+   "on": true
+  },
+  "R2": {
+   "type": "Single",
+   "text": "A hotel must not cost more per night than the country limit.",
+   "on": true
+  },
+  "R3": {
+   "type": "Single",
+   "text": "Every expense needs a receipt, except daily allowance and mileage.",
+   "on": true
+  },
+  "R4": {
+   "type": "Single",
+   "text": "The claimed amount must equal the receipt total.",
+   "on": true
+  },
+  "R5": {
+   "type": "Single",
+   "text": "The claimed currency must be the local currency of the country where the expense took place, and must match the receipt.",
+   "on": true
+  },
+  "R6": {
+   "type": "Single",
+   "text": "The receipt must be no more than 60 days old on the submission date.",
+   "on": true
+  },
+  "R7": {
+   "type": "Single",
+   "text": "Italy: the receipt must show the merchant VAT number (Partita IVA).",
+   "on": true
+  },
+  "R8": {
+   "type": "Single",
+   "text": "If the date, total, currency or merchant cannot be read, a person must check it.",
+   "on": true
+  },
+  "R9": {
+   "type": "Single",
+   "text": "The date of the expense must match the date on the receipt.",
+   "on": true
+  },
+  "P1": {
+   "type": "Same day",
+   "text": "Daily allowance and a meal cannot be claimed for the same day, whatever category the meal is filed under.",
+   "on": true
+  },
+  "P2": {
+   "type": "Same day",
+   "text": "The same receipt cannot be claimed twice.",
+   "on": true
+  },
+  "P3": {
+   "type": "Same day",
+   "text": "Mileage and fuel cannot be claimed for the same day.",
+   "on": true
+  },
+  "P4": {
+   "type": "Same day",
+   "text": "A meal included in the hotel rate cannot also be claimed separately.",
+   "on": true
+  },
+  "P5": {
+   "type": "Same day",
+   "text": "Receipts from the same restaurant on the same day count as one meal for the limit.",
+   "on": true
+  }
+ }
+}
