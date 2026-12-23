@@ -145,8 +145,10 @@ Then open http://127.0.0.1:5000. The page has three parts:
 | Policy | Change the limits, dates and countries, and switch rules on or off |
 | Check | Choose clean scans or phone photos and run the check. Claude reads only receipts it has not seen yet, then every case is scored |
 
-There is also a more playful version of the same page at http://127.0.0.1:5000/stamps, where the
-results land as rubber stamps.
+There is also a more playful version of the same page at http://127.0.0.1:5000/stamps, with the
+same features: receipts look like paper slips, and each result lands on its case as a rubber stamp.
+
+![The stamp view: each case is a paper slip with a "Looks fine" or "Needs review" stamp](docs/stamp_view.png)
 
 Changing a limit or switching a rule off changes what the checker does. Changing the wording of a rule
 does not: a new kind of rule needs new code in `rules.py`.
